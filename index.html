@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <!-- 보안(CSP): 이 앱의 파일과 로그인 서버 외에는 스크립트·연결을 막는다. 누가 화면에 코드를 끼워 넣어도 실행되지 않는다 -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://lamypsfeatyyzxwvznkn.supabase.co wss://lamypsfeatyyzxwvznkn.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#3a2c55" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -12,7 +15,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>냥냥 마법 수비대</title>
     <link rel="icon" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-CCJ-tacv.js"></script>
+    <script type="module" crossorigin src="./assets/index-DzdRn3LQ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DMWWPB4I.css">
   </head>
   <body>
