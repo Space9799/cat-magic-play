@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냥냥 마법 수호대 · 친구 초대</title>
+<meta property="og:title" content="냥냥 마법 수호대 친구 초대">
+<meta property="og:description" content="초대 코드를 넣고 로그인하면 둘 다 츄르 300개!">
+<meta property="og:image" content="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: -apple-system, system-ui, 'Apple SD Gothic Neo', 'Hiragino Sans', 'Noto Sans KR', sans-serif; color: #2a1f3d; background: linear-gradient(180deg, #ffe7f0, #fff6e4); display: flex; align-items: center; justify-content: center; padding: 24px 18px; }
+  .card { width: 100%; max-width: 380px; background: #fff; border: 3px solid #2a1f3d; border-radius: 24px; padding: 24px 20px; text-align: center; box-shadow: 0 6px 0 #2a1f3d; }
+  img.icon { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 22px; margin: 10px 0 4px; }
+  p { margin: 6px 0; line-height: 1.5; }
+  .gift { font-weight: 700; color: #d2457a; }
+  .code { margin: 14px 0; padding: 12px; border: 2px dashed #f3a5c3; border-radius: 14px; background: #fff3f8; }
+  .code small { display: block; color: #7a6a7a; }
+  .code b { font-size: 30px; letter-spacing: 3px; }
+  a.btn, button.btn { display: block; width: 100%; margin: 10px 0 0; padding: 13px 10px; border: 3px solid #2a1f3d; border-radius: 14px; font-size: 16px; font-weight: 700; color: #fff; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 #2a1f3d; font-family: inherit; }
+  .store { background: #ff7aa8; } .open { background: #8b6cf0; } .web { background: #6fcf7a; }
+  .hint { font-size: 12px; color: #7a6a7a; margin-top: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #2a1f3d; color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .2s; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="icon-192.png" alt="">
+  <h1 data-k="title"></h1>
+  <p data-k="lead"></p>
+  <p class="gift" data-k="gift"></p>
+  <div class="code"><small data-k="codeLabel"></small><b id="code"></b></div>
+  <button class="btn store" id="store" data-k="store"></button>
+  <a class="btn open" id="open" data-k="open"></a>
+  <a class="btn web" id="web" data-k="web"></a>
+  <p class="hint" data-k="hint"></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var T = {
+    ko: { title: '냥냥 마법 수호대', lead: '친구가 함께 성을 지키자고 초대했어요!', gift: '초대 코드를 넣고 로그인하면 둘 다 츄르 300개 🎁', codeLabel: '초대 코드', store: '코드 복사하고 App Store에서 받기', open: '이미 설치했어요 · 앱 열기', web: '웹에서 바로 하기', hint: '앱을 설치한 뒤 랭킹 › 친구 탭의 초대 칸에서 "붙여넣기"를 누르면 코드가 들어가요. 로그인을 마치면 보상이 우편함으로 와요.', copied: '초대 코드를 복사했어요' },
+    ja: { title: 'ニャンニャン魔法守護隊', lead: 'フレンドが一緒にお城を守ろうと招待しています！', gift: '招待コードを入力してログインすると、ふたりともチュール300個 🎁', codeLabel: '招待コード', store: 'コードをコピーしてApp Storeで入手', open: 'インストール済み・アプリを開く', web: 'Webですぐ遊ぶ', hint: 'インストール後、ランキング › フレンドタブの招待欄で「貼り付け」を押すとコードが入ります。ログインするとごほうびがポストに届きます。', copied: '招待コードをコピーしました' },
+    en: { title: 'Meow Guardians', lead: 'A friend invited you to defend the castle together!', gift: 'Enter the invite code and log in: you both get 300 Churu 🎁', codeLabel: 'Invite code', store: 'Copy code & get it on the App Store', open: 'Already installed · Open the app', web: 'Play on the web now', hint: 'After installing, tap "Paste" in the invite box on Ranking › Friends. Your reward arrives in the Mailbox once you log in.', copied: 'Invite code copied' }
+  };
+  var nav = (navigator.language || 'ko').toLowerCase();
+  var L = T[nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('ko') === 0 ? 'ko' : 'en'];
+  document.documentElement.lang = L === T.ja ? 'ja' : L === T.ko ? 'ko' : 'en';
+  document.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = L[el.getAttribute('data-k')]; });
+  document.title = L.title;
+  var raw = (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9A-Fa-f]/g, '').slice(0, 8).toUpperCase();
+  var ok = raw.length === 8;
+  var pretty = ok ? raw.slice(0, 4) + '-' + raw.slice(4) : '----';
+  document.getElementById('code').textContent = pretty;
+  var clip = 'NYANG-INVITE ' + pretty;
+  var toast = document.getElementById('toast');
+  function show(msg) { toast.textContent = msg; toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1600); }
+  function copy() {
+    if (!ok) return Promise.resolve();
+    var done = function () { show(L.copied); };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(clip).then(done, function () {});
+    var ta = document.createElement('textarea'); ta.value = clip; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* 복사 못 함 */ }
+    ta.remove(); return Promise.resolve();
+  }
+  document.getElementById('store').addEventListener('click', function () {
+    copy().then(function () { setTimeout(function () { location.href = 'https://apps.apple.com/app/id6844824499'; }, 500); });
+  });
+  document.getElementById('open').href = 'com.space9799.catmagicdefense://invite?c=' + raw;
+  document.getElementById('web').href = './?invite=' + raw;
+  document.querySelector('.code').addEventListener('click', copy);
+})();
+</script>
+</body>
+</html>
