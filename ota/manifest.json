@@ -1,20 +1,20 @@
 {
   "bundles": [
     {
+      "rev": 16,
+      "natives": [
+        "1.0.18"
+      ],
+      "file": "r16.zip",
+      "sha256": "ad0013181ff54d430f5540538312261c30168d48a6f8a44495aa932ca6929c4e"
+    },
+    {
       "rev": 15,
       "natives": [
         "1.0.18"
       ],
       "file": "r15.zip",
       "sha256": "993ecf68ef3fab4168bad11d1df41d5831f8d2f9053070e5c49abe334134071c"
-    },
-    {
-      "rev": 14,
-      "natives": [
-        "1.0.18"
-      ],
-      "file": "r14.zip",
-      "sha256": "daeda2fb2ea03a049880d513a1d66d42b8afef28d46825e33f11c80775ac45c1"
     }
   ]
 }
