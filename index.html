@@ -15,11 +15,11 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>냥냥 마법 수호대</title>
     <link rel="icon" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-GS9o8njq.js"></script>
+    <script type="module" crossorigin src="./assets/index-BCn5Mdv7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/dist-Dj4Euddh.js">
     <link rel="modulepreload" crossorigin href="./assets/consent-status.enum-CdMsqkrY.js">
     <link rel="modulepreload" crossorigin href="./assets/definitions-BXfyEA5k.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-RW4eZIYL.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CAup9TlE.css">
   </head>
   <body>
     <div id="stage"></div>
@@ -28,6 +28,8 @@
         <div class="hud-row">
           <div class="pill"><span>💰</span><b id="gold">0</b></div>
           <div class="pill"><i class="ic-churu big"></i><b id="gems">0</b></div>
+          <div class="pill mini" data-i18n-label="별조각" aria-label="별조각"><span>🧩</span><b id="shards">0</b></div>
+          <div class="pill mini" data-i18n-label="영웅의 메달" aria-label="영웅의 메달"><span>🏅</span><b id="medals">0</b></div>
           <button id="auto-btn" class="on">AUTO</button>
         </div>
         <div class="hud-row stage">
@@ -63,8 +65,8 @@
     <div id="sleep" hidden><div class="sl-box"><b class="sl-time"></b><span class="sl-stage"></span><span class="sl-gold"></span><span class="sl-wall"></span><small class="sl-hint"></small></div></div>
     <div id="sheet-bg" hidden>
       <section id="sheet">
-        <button id="sheet-grip" aria-label="창 크기 조절"><i></i></button>
-        <header><h2 id="sheet-title"></h2><button id="sheet-close" aria-label="닫기">✕</button></header>
+        <button id="sheet-grip" data-i18n-label="창 크기 조절" aria-label="창 크기 조절"><i></i></button>
+        <header><h2 id="sheet-title"></h2><button id="sheet-close" data-i18n-label="닫기" aria-label="닫기">✕</button></header>
         <div id="sheet-body"></div>
       </section>
     </div>
