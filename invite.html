@@ -41,9 +41,9 @@
 <script>
 (function () {
   var T = {
-    ko: { title: '냥냥 마법 수호대', lead: '친구가 함께 성을 지키자고 초대했어요!', gift: '초대 코드를 넣고 로그인하면 둘 다 츄르 300개 🎁', codeLabel: '초대 코드', store: '코드 복사하고 App Store에서 받기', open: '이미 설치했어요 · 앱 열기', web: '웹에서 바로 하기', hint: '앱을 설치한 뒤 랭킹 › 친구 탭의 초대 칸에서 "붙여넣기"를 누르면 코드가 들어가요. 로그인을 마치면 보상이 우편함으로 와요.', copied: '초대 코드를 복사했어요' },
-    ja: { title: 'ニャンニャン魔法守護隊', lead: 'フレンドが一緒にお城を守ろうと招待しています！', gift: '招待コードを入力してログインすると、ふたりともチュール300個 🎁', codeLabel: '招待コード', store: 'コードをコピーしてApp Storeで入手', open: 'インストール済み・アプリを開く', web: 'Webですぐ遊ぶ', hint: 'インストール後、ランキング › フレンドタブの招待欄で「貼り付け」を押すとコードが入ります。ログインするとごほうびがポストに届きます。', copied: '招待コードをコピーしました' },
-    en: { title: 'Meow Guardians', lead: 'A friend invited you to defend the castle together!', gift: 'Enter the invite code and log in: you both get 300 Churu 🎁', codeLabel: 'Invite code', store: 'Copy code & get it on the App Store', open: 'Already installed · Open the app', web: 'Play on the web now', hint: 'After installing, tap "Paste" in the invite box on Ranking › Friends. Your reward arrives in the Mailbox once you log in.', copied: 'Invite code copied' }
+    ko: { title: '냥냥 마법 수호대', lead: '친구가 함께 성을 지키자고 초대했어요!', gift: '초대 코드를 넣고 로그인하면 둘 다 츄르 300개 🎁', codeLabel: '초대 코드', store: '코드 복사하고 App Store에서 받기', play: '코드 복사하고 Google Play에서 받기', open: '이미 설치했어요 · 앱 열기', web: '웹에서 바로 하기', hint: '앱을 설치한 뒤 랭킹 › 친구 탭의 초대 칸에서 "붙여넣기"를 누르면 코드가 들어가요. 로그인을 마치면 보상이 우편함으로 와요.', copied: '초대 코드를 복사했어요' },
+    ja: { title: 'ニャンニャン魔法守護隊', lead: 'フレンドが一緒にお城を守ろうと招待しています！', gift: '招待コードを入力してログインすると、ふたりともチュール300個 🎁', codeLabel: '招待コード', store: 'コードをコピーしてApp Storeで入手', play: 'コードをコピーしてGoogle Playで入手', open: 'インストール済み・アプリを開く', web: 'Webですぐ遊ぶ', hint: 'インストール後、ランキング › フレンドタブの招待欄で「貼り付け」を押すとコードが入ります。ログインするとごほうびがポストに届きます。', copied: '招待コードをコピーしました' },
+    en: { title: 'Meow Guardians', lead: 'A friend invited you to defend the castle together!', gift: 'Enter the invite code and log in: you both get 300 Churu 🎁', codeLabel: 'Invite code', store: 'Copy code & get it on the App Store', play: 'Copy code & get it on Google Play', open: 'Already installed · Open the app', web: 'Play on the web now', hint: 'After installing, tap "Paste" in the invite box on Ranking › Friends. Your reward arrives in the Mailbox once you log in.', copied: 'Invite code copied' }
   };
   var nav = (navigator.language || 'ko').toLowerCase();
   var L = T[nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('ko') === 0 ? 'ko' : 'en'];
@@ -65,8 +65,16 @@
     try { document.execCommand('copy'); done(); } catch (e) { /* 복사 못 함 */ }
     ta.remove(); return Promise.resolve();
   }
+  // Google Play 출시 뒤 true 로 바꾸면 Android 에서는 Play 로 안내한다 (출시 전에는 Play 주소가 없는 페이지라 App Store 그대로)
+  var PLAY_LIVE = false;
+  var android = /Android/i.test(navigator.userAgent);
+  var storeUrl = 'https://apps.apple.com/app/id6844824499';
+  if (PLAY_LIVE && android) {
+    storeUrl = 'https://play.google.com/store/apps/details?id=com.space9799.catmagicdefense';
+    document.getElementById('store').textContent = L.play;
+  }
   document.getElementById('store').addEventListener('click', function () {
-    copy().then(function () { setTimeout(function () { location.href = 'https://apps.apple.com/app/id6844824499'; }, 500); });
+    copy().then(function () { setTimeout(function () { location.href = storeUrl; }, 500); });
   });
   document.getElementById('open').href = 'com.space9799.catmagicdefense://invite?c=' + raw;
   document.querySelector('.code').addEventListener('click', copy);
